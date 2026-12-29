@@ -731,6 +731,13 @@ html .gf .gc-buy.ini .gc-key { display: none; }
 
 .aviso { position: absolute; left: 198px; top: 1056px; font: 500 12px var(--f); opacity: .5; z-index: 8; }
 .error { position: absolute; left: 198px; top: 320px; font: 700 28px var(--f); z-index: 8; }
+/* regalo: la lista de amigos se ve normal (azul) y solo se pone blanca al pasar el mouse */
+body .gf .gf-row.on .gf-rn { background: #0473dd !important; color: #fff !important; }
+body .gf .gf-row.on .gf-rs:not(.lo) { background: #104375 !important; color: #fff !important; }
+body .gf .gf-row.on .gf-rs:not(.lo) b { color: #88a1ba !important; }
+body .gf .gf-row:hover .gf-rn, body .gf .gf-row.on:hover .gf-rn { background: #fff !important; color: #10131a !important; }
+body .gf .gf-row:hover .gf-rs:not(.lo), body .gf .gf-row.on:hover .gf-rs:not(.lo) { background: #bdf3ee !important; color: #2aa3a8 !important; }
+body .gf .gf-row:hover .gf-rs:not(.lo) b, body .gf .gf-row.on:hover .gf-rs:not(.lo) b { color: #69b8bb !important; }
 </style>
 <script>try { if (!localStorage.getItem("amgReset231")) { localStorage.removeItem("amigosF"); localStorage.removeItem("regalosSkin"); localStorage.setItem("amgReset231", "1"); } } catch (e) {}</script><script>if (window.top !== window) document.documentElement.classList.add("embebido");</script>
 <style>html.embebido .nav, html.embebido .avatar { display: none !important; }</style>
@@ -5146,7 +5153,7 @@ body.enLobby .card .humo i, body.enCas .card .humo i { animation-play-state: pau
       { const bx = $(".gc-buy"); bx.classList.add("ini"); setTimeout(() => bx.classList.remove("ini"), 550); }
       const key = $(".gc-key"), btn = $("#rgBuy"); let t0 = 0, raf = 0;
       const parar = () => { cancelAnimationFrame(raf); raf = 0; t0 = 0; key.style.setProperty("--p", 0); };
-      const bucle = (ahora) => { const f = Math.min(1, (ahora - t0) / RG_HOLD); key.style.setProperty("--p", f); if (f >= 1) { raf = 0; t0 = 0; rgComprar(); } else raf = requestAnimationFrame(bucle); };
+      const bucle = (ahora) => { const f = Math.min(1, (ahora - t0) / ((buffers.regHold && buffers.regHold.duration ? buffers.regHold.duration * 1000 : RG_HOLD))); key.style.setProperty("--p", f); if (f >= 1) { raf = 0; t0 = 0; rgComprar(); } else raf = requestAnimationFrame(bucle); };
       const iniciar = () => { if (raf) return; sonar("regHold"); t0 = performance.now(); raf = requestAnimationFrame(bucle); };
       btn.onpointerdown = (e) => { e.preventDefault(); iniciar(); };
       btn.onpointerup = btn.onpointerleave = btn.onpointercancel = parar;
@@ -5166,7 +5173,7 @@ body.enLobby .card .humo i, body.enCas .card .humo i { animation-play-state: pau
     const p = rgPrecio(), saldo = rgSaldo();
     if (saldo < p) { const er = $("#rgErr"); if (er) er.textContent = "No tienes suficientes paVos."; sIn.value = String(saldo); dlg.classList.add("on"); sIn.focus(); sIn.select(); return; }
     sonar("regComprar"); rg.paso = 3; rgPintar();
-    rg.tm = setTimeout(rgEnviar, RG_ENVIO);
+    rg.tm = setTimeout(rgEnviar, (buffers.regComprar && buffers.regComprar.duration ? buffers.regComprar.duration * 1000 + 120 : RG_ENVIO));
   }
   function rgEnviar() {
     rg.tm = 0; if (rg.paso !== 3) return;

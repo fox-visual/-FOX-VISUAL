@@ -316,7 +316,7 @@ export function createAccessControl(firestore, db, onSignOut) {
       event.stopImmediatePropagation();
       const { id, name } = APPS[index];
       if (hasAccess(id)) {
-        if (id === 'fortnite') location.assign('fortnite.html');
+        if (id === 'fortnite') location.assign('fortnite.html?v=202612291738');
         else notify(`${name} is not available to open yet.`);
         return;
       }
