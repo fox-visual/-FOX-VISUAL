@@ -4398,7 +4398,7 @@ body.enLobby .card .humo i, body.enCas .card .humo i { animation-play-state: pau
     // el video propio del objeto; los de otros objetos del lote no lo sustituyen (se ven tocando su ícono)
     const propios = [c.id, ...(c.ids || []).map((x) => String(x).toLowerCase()).filter((x) => !esGiro(x)), c.nombre].filter(Boolean);
     ponerEnDetalle(propios, it.images?.featured || c.prev || c.img || "", esGesto(c.id) || tieneVoz(c.id, c.nombre), conHolo(c), esMascota(c));
-    { const yid = ytDe(items); if (yid) {
+    { const yid = null; if (yid) {
       if (!document.getElementById("ytCss")) { const st = document.createElement("style"); st.id = "ytCss"; st.textContent = ".det .d-yt{position:absolute;left:50%;margin-left:308px;top:0;width:1120px;height:1080px;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;justify-content:center}.det .d-yt iframe{width:1120px;height:630px;border:0;border-radius:14px;background:#000;pointer-events:none}"; document.head.appendChild(st); }
       const w = document.createElement("div"); w.className = "d-yt";
       w.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yid}?autoplay=1&mute=1&loop=1&playlist=${yid}&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&iv_load_policy=3" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
