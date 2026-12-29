@@ -88,6 +88,12 @@
     .metadata p { color: #a4afba; font-size: 12px; margin: 8px 0 0; }
     .previews { overflow-x: auto; margin-top: 16px; }
     .previews img { display: block; width: 411px; height: 231px; max-width: none; }
+    .fortnite-previews { display: flex; gap: 8px; }
+    .fortnite-previews figure { display: flex; flex: 0 0 165px; flex-direction: column; min-height: 210px; margin: 0; overflow: hidden; border: 1px solid #514267; border-radius: 12px; background: linear-gradient(#24214c, #100c24); }
+    .fortnite-previews figure:nth-child(2) { background: linear-gradient(#512753, #180f23); }
+    .fortnite-previews figure:nth-child(3) { background: linear-gradient(#132344, #100e20); }
+    .fortnite-previews img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; margin-top: 36px; }
+    .fortnite-previews figcaption { margin-top: auto; padding: 10px 8px; color: #fff; font-size: 10px; font-weight: 700; }
     .disclaimer { margin-top: 28px; padding: 18px; border: 1px solid #27536f; border-radius: 12px; background: #102b3e; color: #d9e8f4; font-size: 12px; line-height: 1.6; }
     .empty { color: #c1d9ee; padding: 20px 0; }
     footer { border-top: 1px solid #21384a; padding: 30px 20px; text-align: center; color: #8299ad; font-size: 11px; }
@@ -178,7 +184,11 @@
           <div class="purchase"><span class="price">$10 <small>one-time</small></span><button class="request" type="button" data-sign-in>Subscribe</button></div>
           <p class="access-note">Sign in or register; the admin must approve app access.</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Web</strong><p>Desktop · mobile browser</p></div></div>
-          <div class="previews" tabindex="0" aria-label="Fortnite simulation previews"><img src="assets/fortnite-previews.png" width="411" height="231" alt="Three previews of the fictional Fortnite lobby."></div>
+          <div class="previews fortnite-previews" tabindex="0" aria-label="Fortnite simulation previews">
+            <figure><img src="assets/fortnite-lobby.jpg" width="1916" height="1079" alt="Fortnite lobby"><figcaption>Explore the lobby</figcaption></figure>
+            <figure><img src="assets/fortnite-tienda.jpg" width="1919" height="1079" alt="Fortnite item shop"><figcaption>Browse the item shop</figcaption></figure>
+            <figure><img src="assets/fortnite-pases.jpg" width="1919" height="1079" alt="Fortnite battle pass"><figcaption>See the battle pass</figcaption></figure>
+          </div>
         </article>
         <article class="app" data-categories="avatar gifting bundle">
           <div class="app-head"><span class="app-icon ps5">PS5</span><div><h3>PS5 Console Menu</h3><p class="subtitle">Just LARP It — Console edition</p></div></div>
