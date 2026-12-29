@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "foxvisual",
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.md", "**/.*", "**/.*/**", "**/node_modules/**"]
+  }
+}

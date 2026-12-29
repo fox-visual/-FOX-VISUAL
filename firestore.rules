@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'drakevaiper23@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validRequests() {
+      return request.resource.data.requests is list
+        && request.resource.data.requests.hasOnly(['fortnite', 'ps5', 'phantom']);
+    }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || isOwner(uid);
+      allow write: if isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(
+          ['email', 'name', 'createdAt', 'lastLogin', 'devices', 'blocked', 'apps', 'requests'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.devices is map
+        && request.resource.data.devices.size() == 1
+        && request.resource.data.blocked == false
+        && request.resource.data.apps == []
+        && validRequests();
+
+      // Users can never remove a device, unblock themselves or grant themselves apps.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['name', 'lastLogin', 'devices', 'blocked', 'requests'])
+        && request.resource.data.devices is map
+        && request.resource.data.devices.keys().hasAll(resource.data.devices.keys())
+        && request.resource.data.blocked
+          == (resource.data.blocked || request.resource.data.devices.size() > 1)
+        && validRequests();
+    }
+  }
+}
