@@ -54,7 +54,7 @@
       position: relative;
       isolation: isolate;
       padding: 34px 0 110px;
-      background: linear-gradient(155deg, #0d2843, #101a39 55%, #080f24);
+      background: linear-gradient(135deg, #082f50, #13113b 55%, #082445);
     }
     main::before {
       content: "";
@@ -63,12 +63,17 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 8% 15%, rgba(0, 170, 221, .28), transparent 34%),
-        radial-gradient(ellipse at 92% 43%, rgba(110, 75, 210, .28), transparent 34%),
-        radial-gradient(ellipse at 12% 78%, rgba(32, 111, 209, .2), transparent 30%);
-      animation: background-glow 8s ease-in-out infinite alternate;
+        radial-gradient(ellipse 70% 40% at 5% 50%, rgba(0, 196, 255, .48), transparent),
+        radial-gradient(ellipse 70% 40% at 95% 50%, rgba(150, 73, 255, .5), transparent),
+        radial-gradient(ellipse 50% 32% at 40% 50%, rgba(30, 116, 255, .3), transparent);
+      background-size: 100% 1000px;
+      background-repeat: repeat-y;
+      animation: background-glow 10s ease-in-out infinite alternate;
     }
-    @keyframes background-glow { from { opacity: .5; } to { opacity: 1; } }
+    @keyframes background-glow {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 0 260px, 0 -220px, 0 140px; }
+    }
     .tabs { display: flex; justify-content: center; align-items: center; gap: 32px; }
     .tabs a { color: #a7b5c5; font-size: 14px; font-weight: 700; }
     .tabs .selected { color: #10151b; background: #f2f6f9; padding: 15px 24px; border-radius: 999px; }
