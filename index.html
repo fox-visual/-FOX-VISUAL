@@ -96,6 +96,12 @@
     .fortnite-previews figure:nth-child(3) { background: linear-gradient(#132344, #100e20); }
     .fortnite-previews img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; margin-top: 36px; }
     .fortnite-previews figcaption { margin-top: auto; padding: 10px 8px; color: #fff; font-size: 10px; font-weight: 700; }
+    .tiktok-previews { display: flex; gap: 8px; }
+    .tiktok-previews figure { display: flex; flex: 0 0 145px; flex-direction: column; margin: 0; overflow: hidden; border: 1px solid #514267; border-radius: 12px; background: linear-gradient(#24214c, #100c24); }
+    .tiktok-previews figure:nth-child(2) { background: linear-gradient(#512753, #180f23); }
+    .tiktok-previews figure:nth-child(3) { background: linear-gradient(#132344, #100e20); }
+    .tiktok-previews img { width: 100%; height: auto; object-fit: contain; background: #fff; }
+    .tiktok-previews figcaption { margin-top: auto; padding: 10px 8px; color: #fff; font-size: 10px; font-weight: 700; }
     .disclaimer { margin-top: 28px; padding: 18px; border: 1px solid #27536f; border-radius: 12px; background: #102b3e; color: #d9e8f4; font-size: 12px; line-height: 1.6; }
     .empty { color: #c1d9ee; padding: 20px 0; }
     footer { border-top: 1px solid #21384a; padding: 30px 20px; text-align: center; color: #8299ad; font-size: 11px; }
@@ -211,9 +217,15 @@
         </article>
         <article class="app" data-categories="mobile gifting">
           <div class="app-head"><img class="app-icon tiktok-coins-icon" src="assets/tiktok-logo.png" width="68" height="68" alt="TikTok"><div><h3>TikTok Coins</h3><p class="subtitle">Visual demo · no real coins or payments</p></div></div>
-          <p class="description">A fictional TikTok Coins preview. This is not connected to TikTok, does not sell or transfer coins, and does not accept payments.</p>
+          <p class="description">A fictional TikTok Coins preview. These screens are simulated: they do not connect to TikTok, generate earnings, allow withdrawals, or sell or transfer coins.</p>
           <div class="purchase"><span class="price">Demo</span><button class="coming-soon" type="button" disabled>Coming soon</button></div>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Web</strong><p>Visual simulation</p></div></div>
+          <div class="previews tiktok-previews" tabindex="0" aria-label="TikTok Coins visual simulation previews">
+            <figure><img src="assets/tiktok-coins-custom.png" width="425" height="940" alt="Simulated custom TikTok Coins exchange screen"><figcaption>1. Custom coins</figcaption></figure>
+            <figure><img src="assets/tiktok-coins-history.png" width="432" height="945" alt="Simulated TikTok Coins balance and transaction history"><figcaption>2. Balance and history</figcaption></figure>
+            <figure><img src="assets/tiktok-coins-exchange.png" width="422" height="944" alt="Simulated TikTok Coins exchange options"><figcaption>3. Exchange options</figcaption></figure>
+          </div>
         </article>
         <p class="empty" hidden>No apps match your search.</p>
       </section>
