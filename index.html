@@ -51,12 +51,24 @@
     .hero-button { display: inline-flex; gap: 14px; align-items: center; border-radius: 14px; padding: 20px; background: linear-gradient(110deg, #84ddf5, #93a9ff); color: #07182a; font-size: 13px; font-weight: 800; box-shadow: 0 10px 30px #2185d827; }
     .hero-link { color: #c5e0ff; font-size: 11px; font-weight: 900; letter-spacing: .03em; }
     main {
+      position: relative;
+      isolation: isolate;
       padding: 34px 0 110px;
-      background:
-        radial-gradient(ellipse at 5% 12%, rgba(22, 126, 181, .23), transparent 38%),
-        radial-gradient(ellipse at 95% 48%, rgba(65, 75, 181, .18), transparent 35%),
-        linear-gradient(155deg, #102740, #091a2b 75%, #081322);
+      background: linear-gradient(155deg, #0d2843, #101a39 55%, #080f24);
     }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 8% 15%, rgba(0, 170, 221, .28), transparent 34%),
+        radial-gradient(ellipse at 92% 43%, rgba(110, 75, 210, .28), transparent 34%),
+        radial-gradient(ellipse at 12% 78%, rgba(32, 111, 209, .2), transparent 30%);
+      animation: background-glow 8s ease-in-out infinite alternate;
+    }
+    @keyframes background-glow { from { opacity: .5; } to { opacity: 1; } }
     .tabs { display: flex; justify-content: center; align-items: center; gap: 32px; }
     .tabs a { color: #a7b5c5; font-size: 14px; font-weight: 700; }
     .tabs .selected { color: #10151b; background: #f2f6f9; padding: 15px 24px; border-radius: 999px; }
@@ -148,7 +160,10 @@
       .purchase { gap: 8px; }
       .price { font-size: 19px; }
     }
-    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      main::before { animation: none; }
+    }
   </style>
   <link rel="stylesheet" href="access.css?v=2">
 </head>
