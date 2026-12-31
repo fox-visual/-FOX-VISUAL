@@ -72,6 +72,7 @@
     .app-icon { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 17px; background: linear-gradient(140deg, #1d458f, #3878df); font-size: 23px; font-weight: 900; }
     .app-icon.fortnite-icon { height: auto; border-radius: 0; background: none; }
     .app-icon.ps5 { font-size: 17px; }
+    .app-icon.tiktok-coins-icon { border: 1px solid #33404b; background: linear-gradient(135deg, #17202a, #101317); color: #fff; font-size: 34px; text-shadow: -2px 0 #25f4ee, 2px 0 #fe2c55; }
     .app h3 { font-size: 18px; margin: 0 0 5px; }
     .subtitle { color: #9eabb6; font-size: 12px; margin: 0; }
     .description { margin: 18px 0; font-size: 13px; line-height: 24px; }
@@ -80,6 +81,7 @@
     .price small { color: #9faab5; font-size: 12px; font-weight: 400; }
     .request { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: #0a84ff; color: white; font-size: 15px; font-weight: 800; }
     .request:hover { background: #2a99f5; }
+    .coming-soon { flex: 1; min-height: 50px; border: 0; border-radius: 12px; background: #303239; color: #aab7c5; font-size: 14px; font-weight: 800; }
     .access-note { margin: 13px 0 18px; color: #778391; font: 10px/1.5 monospace; }
     .stars { margin: 0 0 16px; color: #ffce1d; font-size: 14px; letter-spacing: 1px; }
     .metadata { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding-top: 17px; border-top: 1px solid #303239; }
@@ -155,7 +157,7 @@
       <p class="notice">⚠ 100% fake simulators — <strong>no real money, items, or external app accounts, ever.</strong></p>
       <p class="preview-notice">Reconstructed preview: apps and payments are not connected.</p>
       <form class="search" role="search">
-        <input id="search" type="search" placeholder="Search in 3 apps" aria-label="Search apps">
+        <input id="search" type="search" placeholder="Search in 4 apps" aria-label="Search apps">
         <button type="submit" aria-label="Search">⌕</button>
       </form>
       <div class="filters" aria-label="Filter apps">
@@ -169,7 +171,7 @@
       <section id="how" class="how">
         <h2>How it works</h2>
         <div class="steps">
-          <article class="step"><span class="number">1</span><h3>Pick an app</h3><p>Fortnite, PS5 Console Menu, or Phantom — choose a demo to explore.</p></article>
+          <article class="step"><span class="number">1</span><h3>Pick an app</h3><p>Fortnite, PS5 Console Menu, Phantom, or TikTok Coins — choose a demo to explore.</p></article>
           <article class="step"><span class="number">2</span><h3>Explore the demo</h3><p>See fictional screens and sample details. No real account or personal data is connected.</p></article>
           <article class="step"><span class="number">3</span><h3>Screenshot &amp; share</h3><p>Every screen is a visual simulation. No money, crypto, or items are moved.</p></article>
         </div>
@@ -206,6 +208,12 @@
           <p class="stars" aria-label="Five stars">★★★★★</p>
           <div class="metadata"><div><small>DEVELOPER</small><strong>@foxvis</strong></div><div><small>PLATFORM</small><strong>iOS &amp; Android</strong><p>Mobile</p></div><div><small>ACCESS</small><strong>Simulation</strong></div></div>
           <div class="previews" tabindex="0" aria-label="Phantom simulation previews"><img src="assets/phantom-previews.png" width="411" height="231" alt="Three previews of a fictional wallet balance, token menu, and cash card."></div>
+        </article>
+        <article class="app" data-categories="mobile gifting">
+          <div class="app-head"><span class="app-icon tiktok-coins-icon" aria-hidden="true">♪</span><div><h3>TikTok Coins</h3><p class="subtitle">Visual demo · no real coins or payments</p></div></div>
+          <p class="description">A fictional TikTok Coins preview. This is not connected to TikTok, does not sell or transfer coins, and does not accept payments.</p>
+          <div class="purchase"><span class="price">Demo</span><button class="coming-soon" type="button" disabled>Coming soon</button></div>
+          <div class="metadata"><div><small>DEVELOPER</small><strong>Fox Visuals</strong></div><div><small>PLATFORM</small><strong>Web</strong><p>Visual simulation</p></div></div>
         </article>
         <p class="empty" hidden>No apps match your search.</p>
       </section>
